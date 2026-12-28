@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Chop Chop Wok — Fire. Toss. Slurp.</title>
+<meta name="description" content="Pan-Asian kitchen: wok-tossed noodles, sushi, dumplings and ramen, fired to order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0b09; --bg2:#161210; --panel:#1c1713; --line:#2e2620;
+  --ink:#f6efe6; --muted:#b8a894; --red:#e63b1f; --red2:#ff5a2a;
+  --amber:#ffb020; --green:#7fc24a; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip;max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.display{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95}
+
+nav{position:fixed;top:0;left:0;right:0;max-width:100vw;z-index:50;background:linear-gradient(180deg,rgba(13,11,9,.92),rgba(13,11,9,.55) 70%,transparent);backdrop-filter:blur(6px)}
+.nav-in{display:flex;align-items:center;gap:18px;padding:14px 20px;max-width:1180px;margin:0 auto}
+.logo{font-family:'Anton',sans-serif;font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;white-space:nowrap;line-height:1.05}
+.logo b{color:var(--red2);font-weight:400}
+.logo span{display:block;font-family:'Archivo';font-size:.58rem;letter-spacing:.42em;color:var(--amber);text-transform:uppercase}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 14px;border-radius:999px;color:var(--ink)}
+.nav-links a:hover{background:rgba(255,255,255,.08)}
+.tray-btn{margin-left:auto;background:var(--red);color:#fff;border:0;font:inherit;font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.nav-links + .tray-btn{margin-left:6px}
+.tray-btn:hover{background:var(--red2)}
+.tray-count{background:#fff;color:var(--red);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:clip}
+.hero video.bg,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,11,9,.88) 0%,rgba(13,11,9,.55) 45%,rgba(13,11,9,.05) 75%),linear-gradient(0deg,var(--bg) 2%,transparent 40%)}
+.hero-in{padding:130px 20px 54px;max-width:1180px;margin:0 auto;width:100%;position:relative;z-index:2}
+
+.hero .kicker{display:inline-flex;align-items:center;gap:10px;background:rgba(230,59,31,.16);border:1px solid rgba(255,90,42,.55);color:#ffb59d;font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.hero .kicker i{width:8px;height:8px;border-radius:50%;background:var(--red2);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(3.4rem,11vw,8.2rem);margin:20px 0 6px;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero h1 .fire{color:var(--red2)}
+.hero p.lede{max-width:520px;font-size:1.12rem;color:#e9dcc9}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;padding:15px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;font:inherit;min-height:52px}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-ghost{background:rgba(13,11,9,.45);border-color:rgba(246,239,230,.4);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{background:rgba(22,18,16,.72);border:1px solid var(--line);border-radius:14px;padding:12px 18px;backdrop-filter:blur(6px)}
+.stat b{font-family:'Anton';font-weight:400;font-size:1.35rem;color:var(--amber);display:block;line-height:1}
+.stat span{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+.marquee-wrap{overflow:hidden;padding:14px 0 8px;margin:-8px 0 -14px}
+.marquee{background:var(--red);color:#fff;overflow:hidden;padding:12px 0;transform:rotate(-1.1deg);width:104%;margin-left:-2%}
+.marquee-track{display:flex;width:max-content;animation:scroll 26s linear infinite;font-family:'Anton';text-transform:uppercase;font-size:1.15rem;letter-spacing:.06em;white-space:nowrap}
+.marquee-track span{padding:0 18px}
+.marquee-track em{font-style:normal;color:#ffd9a8}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.hero .kicker i{animation:none}html{scroll-behavior:auto}}
+
+section{padding:88px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:clamp(2.2rem,6vw,3.8rem)}
+.sec-head h2 em{font-style:normal;color:var(--red2)}
+.sec-head p{color:var(--muted);max-width:420px}
+.eyebrow{color:var(--amber);font-weight:800;letter-spacing:.28em;text-transform:uppercase;font-size:.75rem;margin-bottom:12px}
+
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sig{position:relative;border-radius:var(--radius);overflow:hidden;min-height:430px;display:flex;align-items:flex-end;border:1px solid var(--line)}
+.sig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sig:hover img{transform:scale(1.06)}
+.sig::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,8,6,.92) 8%,transparent 55%)}
+.sig-body{position:relative;z-index:1;padding:22px;width:100%}
+.sig .tag{display:inline-block;background:var(--amber);color:#231300;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+.sig h3{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:1.7rem;line-height:1}
+.sig p{color:#dccdb6;font-size:.94rem;margin:8px 0 14px}
+.sig .row{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:'Anton';font-size:1.3rem;color:var(--amber)}
+.add-btn{background:#fff;color:#17110c;border:0;font:inherit;font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.add-btn:hover{background:var(--amber)}
+.add-btn.added{background:var(--green);color:#0e1c05}
+
+.builder{background:linear-gradient(160deg,#1e130c,#14100d 55%);border:1px solid #3a2a1c;border-radius:26px;padding:34px;display:grid;grid-template-columns:1.25fr .85fr;gap:36px}
+.step{margin-bottom:26px}
+.step h4{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.step h4 i{font-style:normal;background:var(--red);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;letter-spacing:0;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:#241b14;border:1px solid #3d2f22;color:var(--ink);font:inherit;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip small{color:var(--muted);font-weight:500;margin-left:5px}
+.chip:hover{border-color:var(--amber)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.on small{color:#ffd9c9}
+.spice-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.flames{display:flex;gap:2px}
+.flames button{background:none;border:0;cursor:pointer;font-size:1.5rem;line-height:1;padding:8px 6px;min-width:40px;min-height:44px;filter:grayscale(1) opacity(.35);transition:.15s}
+.flames button.lit{filter:none;transform:scale(1.12)}
+.spice-label{font-weight:800;color:var(--amber)}
+.bowl-card{background:#0f0c0a;border:1px solid var(--line);border-radius:20px;padding:24px;align-self:start;position:sticky;top:96px}
+.bowl-card h3{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:1.5rem;margin-bottom:4px}
+.bowl-card .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.bowl-lines{list-style:none;border-top:1px dashed var(--line)}
+.bowl-lines li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.bowl-lines li span{color:var(--muted)}
+.bowl-lines li b{font-weight:700;text-align:right}
+.bowl-total{display:flex;justify-content:space-between;align-items:center;margin:18px 0}
+.bowl-total span{color:var(--muted);font-weight:600}
+.bowl-total b{font-family:'Anton';font-weight:400;font-size:1.9rem;color:var(--amber)}
+.bowl-card .btn{width:100%;justify-content:center}
+
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);font:inherit;font-weight:700;padding:11px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.tab:hover{color:var(--ink);border-color:var(--amber)}
+.tab.on{background:var(--ink);color:#17110c;border-color:var(--ink)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dish{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.dish .ph{position:relative;height:190px;overflow:hidden}
+.dish .ph img{width:100%;height:100%;object-fit:cover}
+.dish .heat{position:absolute;top:12px;left:12px;background:rgba(13,11,9,.78);border:1px solid rgba(255,176,32,.5);color:var(--amber);font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.dish-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish h3{font-size:1.12rem;font-weight:800}
+.dish p{color:var(--muted);font-size:.92rem;flex:1}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.dish .price{font-size:1.15rem}
+
+.story{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.story .ph{min-height:420px}
+.story .ph img{width:100%;height:100%;object-fit:cover}
+.story-body{background:var(--bg2);padding:44px;display:flex;flex-direction:column;justify-content:center}
+.story-body h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:16px}
+.story-body h2 em{font-style:normal;color:var(--red2)}
+.story-body p{color:var(--muted);margin-bottom:14px}
+.wokhei{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.wokhei div{flex:1;min-width:120px;background:#100d0a;border:1px solid var(--line);border-radius:14px;padding:14px}
+.wokhei b{color:var(--amber);display:block;font-size:.95rem}
+.wokhei span{color:var(--muted);font-size:.85rem}
+
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.loc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.loc h3{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:1.8rem}
+.loc h3 em{font-style:normal;color:var(--red2)}
+.loc p{color:var(--muted);margin:8px 0 16px;font-size:.95rem}
+.loc .meta{display:flex;flex-wrap:wrap;gap:8px}
+.loc .meta span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;color:#e4d5bd}
+
+footer{margin-top:96px;border-top:1px solid var(--line);background:#0a0806;padding:52px 0 calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot p{color:var(--muted);max-width:380px;font-size:.94rem;margin-top:10px}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;font-weight:600;padding:10px 14px;border:1px solid var(--line);border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.foot-links a:hover{border-color:var(--amber);color:var(--amber)}
+.copy{color:#7d6f5c;font-size:.85rem;margin-top:34px}
+
+.tray-bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--ink);color:#17110c;border-radius:999px;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100vw - 24px)}
+.tray-bar.show{transform:translate(-50%,0)}
+.tray-bar b{white-space:nowrap}
+.tray-bar button{background:var(--red);color:#fff;border:0;font:inherit;font-weight:800;padding:13px 22px;border-radius:999px;cursor:pointer;min-height:48px;white-space:nowrap}
+.scrim{position:fixed;inset:0;background:rgba(5,4,3,.66);z-index:70;opacity:0;pointer-events:none;transition:.25s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:#171310;z-index:80;display:none;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.show{display:flex;animation:slidein .32s ease}
+@keyframes slidein{from{transform:translateX(60%);opacity:.4}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 14px}
+.drawer-head h3{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:1.6rem}
+.drawer-head h3 em{font-style:normal;color:var(--red2)}
+.close-x{background:#241c16;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.drawer-items{flex:1;overflow-y:auto;padding:6px 22px}
+.tray-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:center}
+.tray-item .info{flex:1;min-width:0}
+.tray-item .info b{display:block;font-size:.98rem}
+.tray-item .info span{color:var(--muted);font-size:.85rem}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#241c16;color:var(--ink);cursor:pointer;font-size:1.05rem}
+.qty b{min-width:24px;text-align:center}
+.tray-empty{text-align:center;color:var(--muted);padding:56px 10px}
+.tray-empty .big{font-size:2.6rem;display:block;margin-bottom:10px}
+.drawer-foot{padding:18px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);background:#120e0b}
+.drawer-foot .line{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:6px;font-size:.94rem}
+.drawer-foot .grand{display:flex;justify-content:space-between;align-items:center;margin:10px 0 16px}
+.drawer-foot .grand b{font-family:'Anton';font-weight:400;font-size:1.8rem;color:var(--amber)}
+.drawer-foot .btn{width:100%;justify-content:center}
+.copy-note{text-align:center;color:var(--green);font-weight:700;font-size:.9rem;min-height:1.4em;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#241c16;border:1px solid var(--amber);color:var(--ink);font-weight:700;padding:13px 22px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .sig-grid,.menu-grid,.loc-grid{grid-template-columns:1fr 1fr}
+  .builder{grid-template-columns:1fr;padding:24px}
+  .bowl-card{position:static}
+  .story{grid-template-columns:1fr}
+  .story .ph{min-height:280px}
+  .nav-links{display:none}
+}
+@media(max-width:560px){
+  .sig-grid,.menu-grid,.loc-grid{grid-template-columns:1fr}
+  .sig{min-height:360px}
+  section{padding-top:64px}
+  .story-body{padding:28px 22px}
+  .hero-in{padding-bottom:40px}
+  .tray-btn{padding:11px 14px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">Chop Chop <b>Wok</b><span>Pan-Asian Kitchen</span></a>
+    <div class="nav-links">
+      <a href="#signatures">Signatures</a>
+      <a href="#builder">Build Your Wok</a>
+      <a href="#menu">Menu</a>
+      <a href="#story">Our Fire</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <button class="tray-btn" id="navTray" type="button">My Tray <span class="tray-count" id="navCount">0</span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video class="bg" id="heroBg" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-label="Live from the wok: a chef tossing food over open flames, steam rising">
+    <source src="assets/hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-in">
+    <span class="kicker"><i></i> Live from the wok · Karachi · Lahore · Islamabad</span>
+    <h1 class="display">Chop Chop<br><span class="outline">Wok</span> <span class="fire">!</span></h1>
+    <p class="lede">Fire. Toss. Slurp. Noodles kissed by open flame, dumplings steamed to order, and sushi rolled fresh — the loud, smoky, joyful side of Asia, on one plate.</p>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="#builder">Build your wok →</a>
+      <a class="btn btn-ghost" href="#menu">See the menu</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>900°C</b><span>Wok flame</span></div>
+      <div class="stat"><b>90 sec</b><span>Toss to plate</span></div>
+      <div class="stat"><b>6</b><span>House favourites</span></div>
+      <div class="stat"><b>3</b><span>Cities</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div></div>
+
+<main class="wrap">
+
+  <section id="signatures">
+    <div class="sec-head">
+      <div><p class="eyebrow">Crowd favourites</p><h2 class="display">The <em>signatures</em></h2></div>
+      <p>Three plates that built the queue out the door. Tap add, and they land straight in your tray.</p>
+    </div>
+    <div class="sig-grid" id="sigGrid"></div>
+  </section>
+
+  <section id="builder">
+    <div class="sec-head">
+      <div><p class="eyebrow">Your bowl, your rules</p><h2 class="display">Build your <em>wok</em></h2></div>
+      <p>Pick a base, load a protein, choose your sauce and set the fire level. We toss it over open flame, exactly your way.</p>
+    </div>
+    <div class="builder">
+      <div>
+        <div class="step"><h4><i>1</i> Choose your base</h4><div class="chips" data-group="base"></div></div>
+        <div class="step"><h4><i>2</i> Load the protein</h4><div class="chips" data-group="protein"></div></div>
+        <div class="step"><h4><i>3</i> Pick your sauce</h4><div class="chips" data-group="sauce"></div></div>
+        <div class="step" style="margin-bottom:0"><h4><i>4</i> Set the fire</h4>
+          <div class="spice-row">
+            <div class="flames" id="flames"></div>
+            <span class="spice-label" id="spiceLabel">Medium kick</span>
+          </div>
+        </div>
+      </div>
+      <aside class="bowl-card">
+        <h3>Your bowl</h3>
+        <p class="sub">Fired fresh when you order. No shortcuts, no reheats.</p>
+        <ul class="bowl-lines" id="bowlLines"></ul>
+        <div class="bowl-total"><span>Total</span><b id="bowlTotal">Rs 0</b></div>
+        <button class="btn btn-red" id="addBowl" type="button">Add my wok to tray</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="sec-head">
+      <div><p class="eyebrow">House menu</p><h2 class="display">Eat <em>everything</em></h2></div>
+      <p>From steamy ramen to crisp sushi rolls — filter by craving and build your tray.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <section id="story">
+    <div class="story">
+      <div class="ph"><img src="assets/story.jpg" alt="A steaming bowl of ramen with soft egg and chopsticks"></div>
+      <div class="story-body">
+        <p class="eyebrow">Our fire</p>
+        <h2 class="display">That smoky kiss is called <em>wok hei</em></h2>
+        <p>It only happens one way: a seasoned wok, a roaring flame, and ingredients tossed so fast they catch the fire without ever burning. That breath-of-the-wok flavour can't be faked, bottled or reheated.</p>
+        <p>So we don't. Every bowl is chopped, tossed and plated to order — vegetables still snapping, noodles still glossy, steam still rising when it hits your table.</p>
+        <div class="wokhei">
+          <div><b>Chopped fresh</b><span>Vegetables prepped through the day, never frozen.</span></div>
+          <div><b>Tossed loud</b><span>90 seconds over open flame, every single bowl.</span></div>
+          <div><b>Served steaming</b><span>From wok to table while the steam still dances.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="sec-head">
+      <div><p class="eyebrow">Find the fire</p><h2 class="display">Come <em>hungry</em></h2></div>
+      <p>Dine in under the neon, grab takeaway, or get it delivered still steaming.</p>
+    </div>
+    <div class="loc-grid">
+      <article class="loc"><h3>Karachi <em>·</em></h3><p>Where it all started — the original wok line, still the loudest kitchen in town.</p><div class="meta"><span>Dine-in</span><span>Takeaway</span><span>Delivery</span><span>12 pm – 12 am</span></div></article>
+      <article class="loc"><h3>Lahore <em>·</em></h3><p>Big flavours for a city that takes its food seriously. Spice levels respected, always.</p><div class="meta"><span>Dine-in</span><span>Takeaway</span><span>Delivery</span><span>12 pm – 12 am</span></div></article>
+      <article class="loc"><h3>Islamabad <em>·</em></h3><p>Mountain air outside, wok fire inside. The capital's favourite noodle stop.</p><div class="meta"><span>Dine-in</span><span>Takeaway</span><span>Delivery</span><span>12 pm – 11 pm</span></div></article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top">Chop Chop <b>Wok</b><span>Pan-Asian Kitchen</span></a>
+        <p>Fire. Toss. Slurp. Pan-Asian favourites fired to order in Karachi, Lahore and Islamabad.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#signatures">Signatures</a><a href="#builder">Build Your Wok</a><a href="#menu">Menu</a><a href="#visit">Visit us</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Chop Chop Wok concept website. Prices in PKR, exclusive of tax.</p>
+  </div>
+</footer>
+
+<div class="tray-bar" id="trayBar"><b id="trayBarText">0 items · Rs 0</b><button type="button" id="openTray">View tray</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order tray">
+  <div class="drawer-head"><h3>Your <em>tray</em></h3><button class="close-x" id="closeTray" type="button" aria-label="Close tray">✕</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="line"><span>Subtotal</span><span id="subTotal">Rs 0</span></div>
+    <div class="line"><span>Tax (5%)</span><span id="taxTotal">Rs 0</span></div>
+    <div class="grand"><span>Total</span><b id="grandTotal">Rs 0</b></div>
+    <button class="btn btn-red" id="copyOrder" type="button">Copy my order</button>
+    <p class="copy-note" id="copyNote"></p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var v=document.getElementById('heroBg');
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    v.removeAttribute('autoplay');v.pause();
+  }else{
+    var p=v.play(); if(p&&p.catch)p.catch(function(){});
+  }
+})();
+var MENU=[
+ {id:'padthai',name:'Bangkok Pad Thai',cat:'Wok & Noodles',price:1150,img:'assets/menu-padthai.jpg',heat:'Medium',tag:'Bestseller',desc:'Rice noodles, tamarind glaze, crushed peanuts, bean sprouts and a squeeze of lime.'},
+ {id:'kungpao',name:'Kung Pao Chicken',cat:'Wok & Noodles',price:1250,img:'assets/menu-kungpao.jpg',heat:'Hot',tag:'Chef’s pick',desc:'Wok-seared chicken, roasted peanuts, dried red chillies and Sichuan pepper tingle.'},
+ {id:'ramen',name:'Midnight Ramen',cat:'Bowls & Curries',price:1450,img:'assets/menu-ramen.jpg',heat:'Mild',tag:'New',desc:'Slow broth, springy noodles, soft egg, spring onion and chilli oil drizzle.'},
+ {id:'curry',name:'Thai Green Curry',cat:'Bowls & Curries',price:1350,img:'assets/menu-curry.jpg',heat:'Hot',tag:'',desc:'Coconut green curry, Thai basil, bamboo shoots and jasmine rice on the side.'},
+ {id:'sushi',name:'Dragon Sushi Platter',cat:'Sushi',price:2850,img:'assets/menu-sushi.jpg',heat:'Fresh',tag:'For sharing',desc:'Nigiri and maki rolled to order — salmon, tuna, avocado, tobiko and house mayo.'},
+ {id:'dumplings',name:'Steamed Chicken Dumplings',cat:'Small Plates',price:750,img:'assets/menu-dumplings.jpg',heat:'Mild',tag:'',desc:'Six pleated parcels from the bamboo steamer with black vinegar and chilli crisp.'}
+];
+var SIGNATURES=['padthai','sushi','dumplings'];
+var BUILD={
+ base:[{name:'Egg noodles',price:650},{name:'Rice noodles',price:650},{name:'Jasmine rice',price:600},{name:'Udon noodles',price:750}],
+ protein:[{name:'Chicken',price:350},{name:'Beef',price:550},{name:'Prawns',price:650},{name:'Tofu & veg',price:300}],
+ sauce:[{name:'Chilli garlic',price:0},{name:'Teriyaki glaze',price:0},{name:'Black pepper',price:0},{name:'Thai basil',price:100},{name:'Peanut satay',price:150}]
+};
+var SPICE=['No fire, all flavour','Gentle warmth','Medium kick','Properly hot','Call the fire brigade'];
+var pick={base:0,protein:0,sauce:0}, spice=2;
+var tray={};
+
+function rs(n){return 'Rs '+n.toLocaleString('en-PK');}
+function $(s){return document.querySelector(s);}
+var toastTimer;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2400);}
+
+(function(){
+  var words=['Wok tossed','Steamed fresh','Rolled to order','Fire. Toss. Slurp.','Noodles daily','Dumpling o’clock'];
+  var chunk=words.map(function(w,i){return '<span>'+(i%2?'<em>'+w+'</em>':w)+' ✦</span>';}).join('');
+  $('#marquee').innerHTML=chunk+chunk+chunk+chunk;
+})();
+
+$('#sigGrid').innerHTML=SIGNATURES.map(function(id){
+  var d=MENU.filter(function(m){return m.id===id;})[0];
+  return '<article class="sig"><img src="'+d.img+'" alt="'+d.name+'"><div class="sig-body">'
+    +(d.tag?'<span class="tag">'+d.tag+'</span>':'')
+    +'<h3>'+d.name+'</h3><p>'+d.desc+'</p>'
+    +'<div class="row"><span class="price">'+rs(d.price)+'</span>'
+    +'<button class="add-btn" type="button" data-add="'+d.id+'">Add +</button></div></div></article>';
+}).join('');
+
+var cats=['All'].concat(MENU.map(function(m){return m.cat;}).filter(function(c,i,a){return a.indexOf(c)===i;}));
+$('#tabs').innerHTML=cats.map(function(c,i){return '<button class="tab'+(i===0?' on':'')+'" type="button" data-cat="'+c+'">'+c+'</button>';}).join('');
+function renderMenu(cat){
+  $('#menuGrid').innerHTML=MENU.filter(function(m){return cat==='All'||m.cat===cat;}).map(function(d){
+    return '<article class="dish"><div class="ph"><img src="'+d.img+'" alt="'+d.name+'" loading="lazy"><span class="heat">'+d.heat+'</span></div>'
+      +'<div class="dish-body"><h3>'+d.name+'</h3><p>'+d.desc+'</p>'
+      +'<div class="row"><span class="price">'+rs(d.price)+'</span>'
+      +'<button class="add-btn" type="button" data-add="'+d.id+'">Add +</button></div></div></article>';
+  }).join('');
+}
+renderMenu('All');
+$('#tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(!b)return;
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  b.classList.add('on'); renderMenu(b.dataset.cat);
+});
+
+Object.keys(BUILD).forEach(function(group){
+  var box=document.querySelector('[data-group="'+group+'"]');
+  box.innerHTML=BUILD[group].map(function(o,i){
+    return '<button class="chip'+(i===0?' on':'')+'" type="button" data-group="'+group+'" data-i="'+i+'">'+o.name+(o.price?'<small>+'+rs(o.price)+'</small>':'<small>included</small>')+'</button>';
+  }).join('');
+});
+document.querySelectorAll('.chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    pick[ch.dataset.group]=+ch.dataset.i;
+    document.querySelectorAll('.chip[data-group="'+ch.dataset.group+'"]').forEach(function(c){c.classList.toggle('on',c===ch);});
+    renderBowl();
+  });
+});
+$('#flames').innerHTML=[0,1,2,3,4].map(function(i){
+  return '<button type="button" data-spice="'+i+'" aria-label="Spice level '+(i+1)+'">🔥</button>';
+}).join('');
+$('#flames').addEventListener('click',function(e){
+  var b=e.target.closest('[data-spice]'); if(!b)return;
+  spice=+b.dataset.spice; renderBowl();
+});
+function bowlPrice(){return BUILD.base[pick.base].price+BUILD.protein[pick.protein].price+BUILD.sauce[pick.sauce].price;}
+function renderBowl(){
+  var rows=[['Base',BUILD.base[pick.base]],['Protein',BUILD.protein[pick.protein]],['Sauce',BUILD.sauce[pick.sauce]]];
+  $('#bowlLines').innerHTML=rows.map(function(r){
+    return '<li><span>'+r[0]+'</span><b>'+r[1].name+(r[1].price?' · '+rs(r[1].price):'')+'</b></li>';
+  }).join('')+'<li><span>Fire level</span><b>'+'🔥'.repeat(spice+1)+' '+SPICE[spice]+'</b></li>';
+  $('#bowlTotal').textContent=rs(bowlPrice());
+  $('#spiceLabel').textContent=SPICE[spice];
+  document.querySelectorAll('#flames button').forEach(function(b,i){b.classList.toggle('lit',i<=spice);});
+}
+renderBowl();
+$('#addBowl').addEventListener('click',function(){
+  var detail=BUILD.base[pick.base].name+' · '+BUILD.protein[pick.protein].name+' · '+BUILD.sauce[pick.sauce].name+' · '+SPICE[spice];
+  addToTray('bowl-'+detail,'My Wok Bowl',detail,bowlPrice());
+});
+
+function addToTray(key,name,detail,price){
+  if(!tray[key])tray[key]={name:name,detail:detail,price:price,qty:0};
+  tray[key].qty++;
+  renderTray();
+  toast(name+' added to your tray 🥢');
+}
+document.body.addEventListener('click',function(e){
+  var b=e.target.closest('[data-add]'); if(!b)return;
+  var d=MENU.filter(function(m){return m.id===b.dataset.add;})[0];
+  addToTray(d.id,d.name,d.cat,d.price);
+  b.classList.add('added'); b.textContent='Added ✓';
+  setTimeout(function(){b.classList.remove('added');b.textContent='Add +';},1400);
+});
+function trayTotals(){
+  var items=0,sub=0;
+  Object.keys(tray).forEach(function(k){items+=tray[k].qty;sub+=tray[k].qty*tray[k].price;});
+  var tax=Math.round(sub*0.05);
+  return {items:items,sub:sub,tax:tax,grand:sub+tax};
+}
+function renderTray(){
+  var t=trayTotals();
+  $('#navCount').textContent=t.items;
+  $('#trayBarText').textContent=t.items+(t.items===1?' item':' items')+' · '+rs(t.grand);
+  $('#trayBar').classList.toggle('show',t.items>0);
+  var keys=Object.keys(tray);
+  $('#drawerItems').innerHTML=keys.length?keys.map(function(k){
+    var it=tray[k];
+    return '<div class="tray-item"><div class="info"><b>'+it.name+'</b><span>'+it.detail+' · '+rs(it.price)+'</span></div>'
+      +'<div class="qty"><button type="button" data-dec="'+k+'" aria-label="Remove one">−</button><b>'+it.qty+'</b>'
+      +'<button type="button" data-inc="'+k+'" aria-label="Add one">+</button></div></div>';
+  }).join(''):'<div class="tray-empty"><span class="big">🍜</span>Your tray is empty.<br>The wok is hot and waiting.</div>';
+  $('#subTotal').textContent=rs(t.sub);
+  $('#taxTotal').textContent=rs(t.tax);
+  $('#grandTotal').textContent=rs(t.grand);
+  $('#copyNote').textContent='';
+}
+$('#drawerItems').addEventListener('click',function(e){
+  var inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');
+  if(inc)tray[inc.dataset.inc].qty++;
+  if(dec){var k=dec.dataset.dec;tray[k].qty--;if(tray[k].qty<=0)delete tray[k];}
+  if(inc||dec)renderTray();
+});
+function openDrawer(o){
+  $('#drawer').classList.toggle('show',o);
+  $('#scrim').classList.toggle('show',o);
+}
+$('#openTray').addEventListener('click',function(){openDrawer(true);});
+$('#navTray').addEventListener('click',function(){openDrawer(true);});
+$('#closeTray').addEventListener('click',function(){openDrawer(false);});
+$('#scrim').addEventListener('click',function(){openDrawer(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')openDrawer(false);});
+
+$('#copyOrder').addEventListener('click',function(){
+  var keys=Object.keys(tray),t=trayTotals();
+  if(!keys.length){toast('Add something tasty first 🍜');return;}
+  var lines=['CHOP CHOP WOK — MY ORDER','--------------------------'];
+  keys.forEach(function(k){var it=tray[k];lines.push(it.qty+' × '+it.name+' ('+it.detail+') — '+rs(it.qty*it.price));});
+  lines.push('--------------------------','Subtotal: '+rs(t.sub),'Tax (5%): '+rs(t.tax),'TOTAL: '+rs(t.grand));
+  var text=lines.join('\n');
+  function done(){$('#copyNote').textContent='Order copied — paste it anywhere to place it ✓';}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(err){$('#copyNote').textContent=text;}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+});
+renderTray();
+</script>
+</body>
+</html>
